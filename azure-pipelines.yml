@@ -14,16 +14,17 @@ steps:
 - task: Bash@3
   displayName: "Mirror Azure Repos → GitHub"
   env:
-    GITHUB_TOKEN: $(GITHUB_TOKEN)
+    GITHUB_TOKEN: $(GITHUB_TOKEN)   # variable secreta en Azure DevOps (NO poner el token acá)
   inputs:
     targetType: inline
     script: |
-      set -e
+      set -euo pipefail
 
       echo "Repo local: $(Build.Repository.Name)"
       echo "Branch: $(Build.SourceBranchName)"
 
-      if [ -z "${GITHUB_TOKEN}" ]; then
+      # Validar que llegó el token (sin mostrarlo)
+      if [ -z "${GITHUB_TOKEN:-}" ]; then
         echo "ERROR: GITHUB_TOKEN no está definido en el pipeline."
         exit 1
       fi
@@ -34,11 +35,14 @@ steps:
       git config user.name "Azure DevOps Mirror"
       git config user.email "devops@mirror.local"
 
-      # Remote GitHub (idempotente)
+      # Remote GitHub idempotente (sin loguear token)
       git remote remove github 2>/dev/null || true
-      git remote add github "https://x-access-token:${GITHUB_TOKEN}@github.com/eberda/Agentes.git"
 
-      # Push espejo
+      # URL con token (no imprimir remote -v)
+      GITHUB_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/eberda/Agentes.git"
+      git remote add github "${GITHUB_URL}"
+
+      # Push espejo a main
       git push github main:main --force
 
       echo "Mirror completado correctamente."
