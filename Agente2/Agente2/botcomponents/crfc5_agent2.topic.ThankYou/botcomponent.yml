@@ -1,0 +1,10 @@
+botcomponent:
+  '@schemaname': crfc5_agent2.topic.ThankYou
+  componenttype: 9
+  description: Este tema se desencadena cuando el usuario da las gracias.
+  iscustomizable: 0
+  name: Agradecimiento
+  parentbotid:
+    schemaname: crfc5_agent2
+  statecode: 0
+  statuscode: 1

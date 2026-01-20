@@ -1,0 +1,10 @@
+botcomponent:
+  '@schemaname': crfc5_agent2.topic.Search
+  componenttype: 9
+  description: Cree respuestas generativas a partir de orígenes de conocimiento.
+  iscustomizable: 0
+  name: Potenciar conversaciones
+  parentbotid:
+    schemaname: crfc5_agent2
+  statecode: 0
+  statuscode: 1

@@ -1,0 +1,17 @@
+ImportExportXml:
+  '@version': 9.2.25124.183
+  '@SolutionPackageVersion': 9.2
+  '@languagecode': 3082
+  '@generatedBy': CrmLive
+  '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  SolutionManifest:
+    UniqueName: Agente2
+    LocalizedNames:
+      LocalizedName:
+        '@description': Agente2
+        '@languagecode': 3082
+    Descriptions: 
+    Version: 1.0.0.0
+    Managed: 0
+    Publisher:
+      UniqueName: EBer
