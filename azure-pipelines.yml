@@ -14,7 +14,7 @@ steps:
 - task: Bash@3
   displayName: "Mirror Azure Repos → GitHub"
   env:
-    GITHUB_TOKEN: $(GITHUB_TOKEN)
+    GITHUB_TOKEN: $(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)
   inputs:
     targetType: inline
     script: |
