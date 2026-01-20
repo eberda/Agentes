@@ -1,0 +1,10 @@
+botcomponent:
+  '@schemaname': crfc5_agent1.topic.Fallback
+  componenttype: 9
+  description: Este tema del sistema se desencadena cuando la expresión del usuario no coincide con ningún tema existente.
+  iscustomizable: 0
+  name: Alternativa
+  parentbotid:
+    schemaname: crfc5_agent1
+  statecode: 0
+  statuscode: 1

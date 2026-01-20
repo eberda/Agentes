@@ -1,0 +1,9 @@
+botcomponent:
+  '@schemaname': crfc5_agent1.topic.StartOver
+  componenttype: 9
+  iscustomizable: 0
+  name: Volver a empezar
+  parentbotid:
+    schemaname: crfc5_agent1
+  statecode: 0
+  statuscode: 1

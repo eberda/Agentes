@@ -1,0 +1,9 @@
+botcomponent:
+  '@schemaname': crfc5_agent1.gpt.default
+  componenttype: 15
+  iscustomizable: 0
+  name: Agent 1
+  parentbotid:
+    schemaname: crfc5_agent1
+  statecode: 0
+  statuscode: 1

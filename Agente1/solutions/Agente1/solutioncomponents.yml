@@ -1,0 +1,18 @@
+SolutionComponents:
+  Component:
+  - '@path': /botcomponents/crfc5_agent1.gpt.default
+  - '@path': /botcomponents/crfc5_agent1.topic.ConversationStart
+  - '@path': /botcomponents/crfc5_agent1.topic.EndofConversation
+  - '@path': /botcomponents/crfc5_agent1.topic.Escalate
+  - '@path': /botcomponents/crfc5_agent1.topic.Fallback
+  - '@path': /botcomponents/crfc5_agent1.topic.Goodbye
+  - '@path': /botcomponents/crfc5_agent1.topic.Greeting
+  - '@path': /botcomponents/crfc5_agent1.topic.MultipleTopicsMatched
+  - '@path': /botcomponents/crfc5_agent1.topic.OnError
+  - '@path': /botcomponents/crfc5_agent1.topic.ResetConversation
+  - '@path': /botcomponents/crfc5_agent1.topic.Search
+  - '@path': /botcomponents/crfc5_agent1.topic.Signin
+  - '@path': /botcomponents/crfc5_agent1.topic.StartOver
+  - '@path': /botcomponents/crfc5_agent1.topic.ThankYou
+  - '@path': /bots/crfc5_agent1
+  - '@path': /publishers/EBer
