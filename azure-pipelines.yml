@@ -1,0 +1,19 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+  persistCredentials: true
+
+- script: |
+    git config user.name "Azure DevOps Mirror"
+    git config user.email "devops@mirror.local"
+
+    git remote add github https://github.com/eberda/agentes.git
+    git push github main --force
+  displayName: "Mirror main to GitHub"
