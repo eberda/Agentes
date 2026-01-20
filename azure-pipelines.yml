@@ -2,18 +2,70 @@ trigger:
   branches:
     include:
       - main
+      - master
 
 pool:
-  name: 'Pool1'
+  name: pool1
 
 steps:
+# Checkout completo (necesario para push espejo)
 - checkout: self
   persistCredentials: true
+  fetchDepth: 0
 
-- script: |
-    git config user.name "Azure DevOps Mirror"
-    git config user.email "devops@mirror.local"
+# Mirror a GitHub
+- task: Bash@3
+  displayName: "Mirror Azure Repos → GitHub"
+  inputs:
+    targetType: inline
+    script: |
+      set -e
 
-    git remote add github https://github.com/eberda/agentes.git
-    git push github main --force
-  displayName: "Mirror main to GitHub"
+      echo "========== DEBUG =========="
+      echo "Current directory:"
+      pwd
+
+      echo "Git version:"
+      git --version
+
+      echo "Git status:"
+      git status
+
+      echo "Branches:"
+      git branch -a
+
+      echo "Build.SourceBranch      = $(Build.SourceBranch)"
+      echo "Build.SourceBranchName  = $(Build.SourceBranchName)"
+      echo "=========================="
+
+      # Determinar rama real
+      BRANCH=""
+      if git show-ref --verify --quiet refs/heads/main; then
+        BRANCH="main"
+      elif git show-ref --verify --quiet refs/heads/master; then
+        BRANCH="master"
+      elif git show-ref --verify --quiet refs/remotes/origin/main; then
+        git checkout -B main origin/main
+        BRANCH="main"
+      elif git show-ref --verify --quiet refs/remotes/origin/master; then
+        git checkout -B master origin/master
+        BRANCH="master"
+      else
+        echo "ERROR: No se encontró main ni master (local ni origin)."
+        exit 1
+      fi
+
+      echo "Usando rama: $BRANCH"
+
+      # Configurar identidad git
+      git config user.name "Azure DevOps Mirror"
+      git config user.email "devops@mirror.local"
+
+      # Configurar remote GitHub (idempotente)
+      git remote remove github 2>/dev/null || true
+      git remote add github https://x-access-token:$(GITHUB_TOKEN)@github.com/eberda/agentes.git
+
+      # Push espejo
+      git push github "$BRANCH:$BRANCH" --force
+
+      echo "Mirror completado correctamente."
