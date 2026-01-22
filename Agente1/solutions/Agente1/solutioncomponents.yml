@@ -1,6 +1,7 @@
 SolutionComponents:
   Component:
   - '@path': /botcomponents/crfc5_agent1.gpt.default
+  - '@path': /botcomponents/crfc5_agent1.topic.Azure
   - '@path': /botcomponents/crfc5_agent1.topic.ConversationStart
   - '@path': /botcomponents/crfc5_agent1.topic.EndofConversation
   - '@path': /botcomponents/crfc5_agent1.topic.Escalate

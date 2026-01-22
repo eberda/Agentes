@@ -1,0 +1,9 @@
+botcomponent:
+  '@schemaname': crfc5_agent1.topic.Azure
+  componenttype: 9
+  iscustomizable: 0
+  name: Azure
+  parentbotid:
+    schemaname: crfc5_agent1
+  statecode: 0
+  statuscode: 1

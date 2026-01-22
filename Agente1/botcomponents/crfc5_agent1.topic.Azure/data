@@ -1,0 +1,24 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName:
+    triggerQueries:
+      - azure
+      - tell me about azure
+      - what is microsoft azure
+      - azure cloud services
+      - how does azure work
+      - azure pricing information
+      - benefits of using azure
+      - compare azure to aws
+      - getting started with azure
+
+  actions:
+    - kind: SendActivity
+      id: SendActivity_1LD97l
+      activity: ¡Hola! ¿En qué puedo ayudarte con Azure? Por favor, describe tu consulta o problema y haré lo posible por asistirte.
+
+inputType: {}
+outputType: {}
