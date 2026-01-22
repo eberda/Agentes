@@ -1,0 +1,25 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName:
+    triggerQueries:
+      - aws
+      - amazon web services
+      - cloud hosting options
+      - aws pricing
+      - how to use aws
+      - aws support
+      - deploy on aws
+      - aws documentation
+      - set up aws account
+      - aws security
+
+  actions:
+    - kind: SendActivity
+      id: SendActivity_Cp17jf
+      activity: ¡Hola! Bienvenido al soporte de AWS. ¿En qué puedo ayudarte hoy?
+
+inputType: {}
+outputType: {}
