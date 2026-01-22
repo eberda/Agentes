@@ -15,6 +15,7 @@ beginDialog:
       - gcp documentation
       - get started with gcp
       - help with gcp
+      - help with GCP and workspace
 
   actions:
     - kind: SendActivity
