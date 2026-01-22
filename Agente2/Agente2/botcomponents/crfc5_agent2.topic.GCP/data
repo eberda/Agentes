@@ -3,7 +3,6 @@ beginDialog:
   kind: OnRecognizedIntent
   id: main
   intent:
-    displayName:
     triggerQueries:
       - gcp
       - google cloud platform
@@ -15,7 +14,7 @@ beginDialog:
       - gcp documentation
       - get started with gcp
       - help with gcp
-      - help with GCP and workspace
+      - help with GCP and workspace and gmail
 
   actions:
     - kind: SendActivity
