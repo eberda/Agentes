@@ -5,6 +5,7 @@ SolutionComponents:
   - '@path': /botcomponents/crfc5_agent2.topic.EndofConversation
   - '@path': /botcomponents/crfc5_agent2.topic.Escalate
   - '@path': /botcomponents/crfc5_agent2.topic.Fallback
+  - '@path': /botcomponents/crfc5_agent2.topic.GCP
   - '@path': /botcomponents/crfc5_agent2.topic.Goodbye
   - '@path': /botcomponents/crfc5_agent2.topic.Greeting
   - '@path': /botcomponents/crfc5_agent2.topic.MultipleTopicsMatched

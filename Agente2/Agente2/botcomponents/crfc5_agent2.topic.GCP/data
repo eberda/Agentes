@@ -1,0 +1,25 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName:
+    triggerQueries:
+      - gcp
+      - google cloud platform
+      - tell me about gcp
+      - what is gcp
+      - gcp services
+      - gcp pricing
+      - how to use google cloud platform
+      - gcp documentation
+      - get started with gcp
+      - help with gcp
+
+  actions:
+    - kind: SendActivity
+      id: SendActivity_9T9unz
+      activity: ¡Hola! Te daré soporte en Google Cloud Platform (GCP). ¿En qué puedo ayudarte hoy?
+
+inputType: {}
+outputType: {}
